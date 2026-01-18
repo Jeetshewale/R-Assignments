@@ -1,0 +1,85 @@
+---
+title: "Lab 9"
+author: "21MIA1056"
+date: "2024-10-05"
+output: html_document
+---
+```{r}
+Age=c(15,32,55,65,70)
+Expenses=c(100,150,370,1000,1500)
+```
+```{r}
+#1-a
+df=sum((Age-mean(Age))*(Expenses-mean(Expenses)))
+df2=(sqrt(sum((Age-mean(Age))^2))*sqrt(sum((Expenses-mean(Expenses))^2)))
+df/df2
+cor(Age,Expenses)
+```
+```{r}
+#1-b
+df3=sum((Age-mean(Age))*(Expenses-mean(Expenses)))/sum((Age-mean(Age))^2)
+df3
+df4=mean(Expenses)-(df3*mean(Age))
+df4
+paste("Y=",df4,"+(",df3,"* X)")
+model=lm(Expenses~Age)
+summary(model)
+```
+```{r}
+#1-c
+df5=df4+(df3*60)
+df5
+```
+```{r}
+x=c(2,3,4,5,6,7)
+y=c(3.5,4,4.2,4.8,5,5.2)
+```
+```{r}
+#2-a
+a=sum((x-mean(x))*(y-mean(y)))/sum((x-mean(x))^2)
+a
+b=mean(y)-(a*mean(x))
+b
+paste("Y=",a,"+(",b,"*X)")
+model=lm(y~x)
+summary(model)
+```
+```{r}
+#2-b
+plot(x,y,main="Linear Fit",xlab="X",ylab="Y",pch=19)
+abline(a=b,b=a,col="magenta",lwd=2)
+```
+```{r}
+#2-c
+predicted=(a*x)+b
+residuals=y-predicted
+residuals
+```
+```{r}
+#2-d
+c=6
+rss=sum(residuals^2)
+s=rss/(c-2)
+errora=sqrt(s*c/(c*sum(x^2)-sum(x)^2))
+errora
+errorb=sqrt(s*sum(x^2)/(c*sum(x^2)-sum(x)^2))
+errorb
+```
+```{r}
+#2-e
+tss=sum((y-mean(y))^2)
+r2=1-rss/tss
+r2
+adj_r2=1-(1-r2)*(c-1)/(c-2)
+adj_r2
+```
+```{r}
+#3
+df6=read.csv("C:/Users/VISHWAJEET/Downloads/ronaldo.csv")
+df6$Season_numeric=as.numeric(as.factor(df6$Season))
+df6$Venue_numeric=as.numeric(as.factor(df6$Venue))
+plot(df6$Season_numeric,df6$Venue_numeric,main="Correlation Plot",xlab="Season(numeric)", ylab="Venue(numeric)",pch=19)
+model=lm(df6$Venue_numeric~df6$Season_numeric)
+abline(model,col="magenta")
+```
+

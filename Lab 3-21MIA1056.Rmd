@@ -1,0 +1,152 @@
+---
+title: "Lab 3"
+author: "21MIA1056"
+date: "2024-08-02"
+output: html_document
+---
+
+```{r}
+#Part A
+students=data.frame(
+  name=c("Student1", "Student2", "Student3", "Student4", "Student5", "Student6"),
+  Sub1 = c(87, 87, 67, 98, 97, 48),
+  Sub2 = c(89, 56, 77, 66, 56, 78),
+  Sub3 = c(88, 97, 89, 99, 89, 90),
+  Sub4 = c(0, 77, 66, 89, 88, 90),
+  Sub5 = c(88, 77, 98, 46, 23, 67))
+students
+```
+```{r}
+#2
+students$total_score=rowSums(students[, 2:6])
+students
+```
+```{r}
+#3
+write.csv(students,"StudMarks.csv",row.names=FALSE)
+```
+```{r}
+#4
+students_new=read.csv("StudMarks.csv")
+students_new
+```
+```{r}
+#5
+students_new$Sub3
+```
+```{r}
+#6
+students_new[3,"Sub4"]
+```
+```{r}
+#7
+students_new[1:2, 2:6]
+```
+```{r}
+#8
+students_new[, c("name", "total_score")]
+```
+
+```{r}
+#9
+rownames(students_new)=students_new$name
+students_new$name=NULL
+students_new
+```
+```{r}
+#10
+students_present_Sub4=rownames(students_new)[students_new$Sub4>0]
+students_present_Sub4
+```
+```{r}
+#11
+average_score=mean(students_new$total_score)
+students_above_average=rownames(students_new)[students_new$total_score>average_score]
+students_above_average
+```
+```{r}
+#Part B
+mtcars_copy=mtcars
+```
+```{r}
+#1
+str(mtcars_copy)
+dim(mtcars_copy)
+```
+```{r}
+#2
+max_hp_model=rownames(mtcars_copy)[which.max(mtcars_copy$hp)]
+max_hp_model
+min_hp_model=rownames(mtcars_copy)[which.min(mtcars_copy$hp)]
+min_hp_model
+```
+```{r}
+#3
+car_models=rownames(mtcars_copy)
+car_models
+```
+```{r}
+#4
+average_hp=mean(mtcars_copy$hp)
+models_above_average_hp=rownames(mtcars_copy)[mtcars_copy$hp > average_hp]
+models_above_average_hp
+```
+```{r}
+#5
+automatic_cars=sum(mtcars_copy$am==0)
+automatic_car_models=rownames(mtcars_copy)[mtcars_copy$am==0]
+automatic_car_models
+```
+```{r}
+#Part C
+#1
+dt="2004-01-25"
+dt
+```
+```{r}
+#2
+dt_date=as.Date(dt)
+class(dt_date)
+```
+```{r}
+#3
+dt_posixct=as.POSIXct(dt)
+class(dt_posixct)
+```
+```{r}
+#4
+dt_posixlt=as.POSIXlt(dt)
+class(dt_posixlt)
+```
+```{r}
+#5
+weekday=weekdays(dt_date)
+month=months(dt_date)
+quarter=quarters(dt_date)
+list(weekday=weekday, month=month, quarter=quarter)
+```
+```{r}
+#6
+consecutive_days=seq(dt_date, by="day", length.out=5)
+consecutive_days
+```
+
+```{r}
+#7
+current_datetime=Sys.time()
+current_datetime
+```
+```{r}
+#8
+new_dates=seq(dt_date, by="3 months", length.out=5)
+new_dates
+```
+```{r}
+#9
+current_date=Sys.Date()
+age=as.numeric(difftime(current_date, dt_date, units="weeks")) / 52.25
+years=floor(age)
+months=round((age - years) * 12)
+paste(years, "years and", months, "months")
+```
+

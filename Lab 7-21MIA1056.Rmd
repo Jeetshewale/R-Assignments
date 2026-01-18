@@ -1,0 +1,169 @@
+---
+title: "Lab 7"
+author: "21MIA1056"
+date: "2024-09-06"
+output: html_document
+---
+```{r}
+#1
+fib=function(n) 
+{
+    fib=numeric(n)
+    fib[1]=1
+    fib[2]=1
+    for(i in 3:n) 
+    {
+        fib[i]=fib[i-1]+fib[i-2]
+    }
+    return(sum(fib))
+}
+n = 5
+fib(n)
+```
+```{r}
+#2
+pair=function(n)
+{
+  factors=list()
+  for(i in 1:n)
+  {
+    if(n %% i==0)
+    {
+      factors[[length(factors)+1]]=c(i,n/i)
+    }
+  }
+  return(factors)
+}
+
+n = 72
+print(pair(n))
+```
+```{r}
+#3
+cons=function(name) 
+{
+  a=0
+  c=0
+  name=strsplit(name, NULL)[[1]]
+  for(i in name) 
+    {
+    if(i %in% c("A","E","I","O","U","a","e","i","o","u")) 
+      {
+        a=a+1 
+      } 
+    else if(i%in% c("1","2","3","4","5","6","7","8","9","0"))
+      {
+        n=n+1  
+    }
+    else
+    {
+      c=c+1
+    }
+  }
+  
+  result=list(vowels=a,consonants=c)
+  return(result)
+}
+name="ABCDEFGHI9"
+result=cons(name)
+cat("Number of vowels:",result[[1]])
+cat("\nNumber of consonants:",result[[2]])
+```
+```{r}
+#4
+df=read.csv("C:/Users/VISHWAJEET/Downloads/Emp_Data.csv")
+library(dplyr)
+replace=function(df) 
+  {
+    mode=function(x) 
+    {
+      uniq_x=unique(x[!is.na(x)])
+      uniq_x[which.max(tabulate(match(x,uniq_x)))]
+    }
+    for(col in names(df)) 
+    {
+    if(is.numeric(df[[col]])) 
+    {
+      df[[col]][is.na(df[[col]])]=mean(df[[col]],na.rm=TRUE)
+    } 
+    else if(is.factor(df[[col]]) || is.character(df[[col]])) 
+    {
+      df[[col]][is.na(df[[col]])]=mode(df[[col]])
+    }
+  }
+  return(df)
+}
+
+df1=replace(df)
+head(df1)
+```
+```{r}
+#5
+library(stringr)
+df2=read.csv("C:/Users/VISHWAJEET/Downloads/Emp_Data.csv")
+count=function(df) 
+{
+    return(sum(str_count(df$Name,"a|A")))
+}
+letter_count=count(df)
+cat("The letter 'a' appears",letter_count, "times in the employee names")
+```
+```{r}
+#6
+password_strength=function(df) 
+{
+  password_strength=function(password) 
+  {
+    has_lowercase=FALSE
+    has_uppercase=FALSE
+    has_special=FALSE
+    has_digit=FALSE
+    has_no_space=TRUE  
+    is_long_enough=nchar(password)>=8
+    for(i in seq_len(nchar(password))) 
+    {
+      char=substr(password,i,i)
+      if(char >= 'a' && char <= 'z') 
+      {
+        has_lowercase=TRUE
+      }
+      if(char >= 'A' && char <= 'Z') 
+      {
+        has_uppercase=TRUE
+      }
+      if(char >= '0' && char <= '9') 
+      {
+        has_digit=TRUE
+      }
+      if(char %in% c('!','@','#','$','%','^','&','*','(', ')','+')) 
+      {
+        has_special=TRUE
+      }
+      if(char == " ") 
+      {
+        has_no_space=FALSE
+      }
+    }
+    if(has_lowercase && has_uppercase && has_special && has_digit && has_no_space && is_long_enough) 
+    {
+      return("Strong")
+    } 
+    else if(has_lowercase && has_uppercase && has_special && nchar(password) >= 6) 
+    {
+      return("Moderate")
+    } 
+    else 
+    {
+      return("Weak")
+    }
+  }
+  df$level=sapply(df$password, password_strength)
+  return(df[, c("password", "level")])
+}
+
+df3=data.frame(password=c("Passw0rd!","Weakpass","M@derate1","Short1!","StrongPass1@","noUpper123","Weak@1"))
+
+df4= password_strength(df3)
+print(df4)
+```
+

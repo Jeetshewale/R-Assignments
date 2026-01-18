@@ -1,0 +1,77 @@
+---
+title: "Lab 10"
+author: "21MIA1056"
+date: "2024-10-27"
+output: html_document
+---
+```{r}
+data(mtcars)
+```
+```{r}
+#1-a
+plot(mtcars$wt, mtcars$mpg,xlab = "Weight (1000 lbs)",ylab = "Miles per Gallon (mpg)",main = "Relationship between Weight and Miles per Gallon",col = "cyan", pch = 19)
+```
+```{r}
+#1-b
+boxplot(mtcars$hp ~ mtcars$cyl,xlab = "Number of Cylinders",ylab = "Horsepower (hp)",main = "Distribution of Horsepower by Cylinder Count",col = c("red", "green", "blue"))
+```
+```{r}
+#1-c
+cyl_freq=table(mtcars$cyl)
+barplot(cyl_freq,xlab = "Number of Cylinders",ylab = "Frequency",main = "Frequency of Cars by Number of Cylinders",col = "blue")
+```
+```{r}
+#1-d
+hist(mtcars$mpg,xlab = "Miles per Gallon (mpg)",main = "Histogram of Miles per Gallon",col = "cyan", border = "black")
+```
+```{r}
+#1-e
+am_freq=table(mtcars$am)
+am_labels=c("Automatic", "Manual")
+pie(am_freq, labels = am_labels,main = "Proportion of Transmission Types",
+    col = c("blue", "cyan"))
+```
+```{r}
+#1-f
+high_hp_cars=subset(mtcars, hp > 100)
+avg_mpg_by_gear <- tapply(high_hp_cars$mpg, high_hp_cars$gear, mean)
+barplot(avg_mpg_by_gear,xlab = "Gear Type",ylab = "Average Miles per Gallon (mpg)",main = "Average MPG for Cars with > 100 HP by Gear Type",col = "cyan")
+```
+```{r}
+#1-g
+high_mpg_cars=subset(mtcars, mpg > 20)
+cyl_freq_high_mpg=table(high_mpg_cars$cyl)
+pie(cyl_freq_high_mpg,labels = paste(names(cyl_freq_high_mpg), "Cylinders"),main = "Proportion of Cylinders in Cars with MPG > 20",col = c("cyan", "blue", "green"))
+```
+```{r}
+#2
+library(ggplot2)
+library(dplyr)
+mental_health_data=read.csv("Mental Health Dataset.csv")
+head(mental_health_data)
+```
+```{r}
+#Gender vs Treatment 
+ggplot(data = mental_health_data, aes(x = Gender, fill = treatment)) +geom_bar(position = "dodge") +labs(title = "Gender vs. Treatment", x = "Gender", y = "Count", fill = "Treatment")+theme_minimal()
+```
+```{r}
+#Calculate gender distribution
+gender_dist=table(mental_health_data$Gender)
+gender_df=as.data.frame(gender_dist)
+ggplot(gender_df, aes(x = "", y = Freq, fill = Var1)) +geom_bar(stat = "identity", width = 1) +coord_polar("y") +labs(title = "Gender Distribution", fill = "Gender") +theme_minimal() +theme(axis.title.x=element_blank(), axis.title.y=element_blank())
+```
+```{r}
+#Occupation Bar Plot
+ggplot(mental_health_data, aes(x = Occupation)) +geom_bar(fill = "cyan") +labs(title = "Distribution of Occupations", x = "Occupation", y = "Count") +theme(axis.text.x = element_text(angle = 45, hjust = 1)) +theme_minimal()
+```
+```{r}
+#Struggles Bar Plot
+ggplot(mental_health_data, aes(x = Coping_Struggles)) +geom_bar(fill = "blue") +labs(title = "Distribution of Coping Struggles", x = "Coping Struggles", y = "Count") +theme_minimal()
+```
+```{r}
+#Prepare data for the heatmap
+heatmap_data=mental_health_data %>%group_by(Gender, Occupation) %>%summarise(count = n()) %>%ungroup()
+ggplot(heatmap_data, aes(x = Occupation, y = Gender, fill = count)) +geom_tile(color = "white") +scale_fill_gradient(low = "cyan", high = "blue") +labs(title = "Heatmap of Gender and Occupation", x = "Occupation", y = "Gender", fill = "Count") +theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+

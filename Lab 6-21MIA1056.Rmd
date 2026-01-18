@@ -1,0 +1,76 @@
+---
+title: "Lab 6"
+author: "21MIA1056"
+date: "2024-08-23"
+output: html_document
+---
+```{r}
+library("dplyr")
+#Read the contents of House Rent Prediction dataset from Kaggle into a dataframe.
+df=read.csv("C:/Users/VISHWAJEET/Downloads/House_Rent_Dataset.csv")
+head(df,n=10)
+```
+```{r}
+#Introduce some missing values using prodNA()
+library(missForest)
+df2=prodNA(df,noNA=0.1)
+head(df2,n=10)
+```
+```{r}
+#Calculate the percentage of missing data in each column.
+df3=colSums(is.na(df2))
+df3
+df4=nrow(df2)
+percentage=(df3/df4)*100
+percentage
+```
+```{r}
+#Hmisc
+library("Hmisc")
+df2$Rent=impute(df2$Rent,mean)
+a=colSums(is.na(df2))
+a
+b=df2$Rent%>%head(10)
+b
+df2$BHK=impute(df2$BHK,median)
+c=colSums(is.na(df2))
+c
+d=df2$BHK%>%head(10)
+d
+```
+```{r}
+#missForest
+library(missForest)
+imputation=missForest(df2[2:4])
+completed=imputation$ximp
+completed
+head(completed,n=10)
+```
+```{r}
+#Mi
+library(mi)
+e=mi(df2[2:4],n.iter=5)
+e
+f=mi(df2[c(2,4,11)],n.iter=5)
+f
+```
+```{r}
+#Amelia
+library(Amelia)
+df3=data.frame(df2[2:4])
+head(df)
+g=amelia(df3,m=5)
+g
+h=data.frame(df2[c(2,3,11)])
+i=amelia(h,m=3)
+i
+```
+```{r}
+#Mice
+library(mice)
+j=mice(df2,m=5,method='pmm')
+j
+k=mice(h,m=5,method='pmm')
+k
+```
+
